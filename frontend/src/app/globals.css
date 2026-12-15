@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --page: #ffffff;
+  --card: #ffffff;
+  --soft: #f4f5f5;
+  --ink: #15181a;
+  --muted: #5c6468;
+  --line: #e1e4e6;
+  --brand: #00664b; /* bottle green */
+  --on-brand: #ffffff;
+  --accent: #c8102e; /* sale prices and errors only */
+  --focus: #15181a;
+  color-scheme: light;
+}
+
+.dark {
+  --page: #111314;
+  --card: #191c1e;
+  --soft: #1f2325;
+  --ink: #f1f3f4;
+  --muted: #a7afb3;
+  --line: #32383b;
+  --brand: #4cc39a;
+  --on-brand: #06231a;
+  --accent: #ff7d88;
+  --focus: #f1f3f4;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-night: #15181a;
+  --font-sans: var(--font-anek), "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 9rem;
+  }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  label:has(input),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3.5vw, 2.5rem);
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.15s;
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-primary {
+  background: var(--brand);
+  color: var(--on-brand);
+  &:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--brand), black 16%);
+  }
+}
+
+@utility btn-quiet {
+  border: 1px solid color-mix(in oklab, var(--ink), transparent 65%);
+  background: transparent;
+  color: var(--ink);
+  &:hover:not(:disabled) {
+    background: var(--soft);
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--ink), transparent 62%);
+  border-radius: 0.375rem;
+  background: var(--card);
+  color: var(--ink);
+  &[aria-invalid="true"] {
+    border-color: var(--accent);
+  }
+}
+
+select.field {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808a8f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+}
+
+@utility link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  &:hover {
+    color: var(--brand);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .sheet[data-state="open"] {
+    animation: sheet-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .shade[data-state="open"] {
+    animation: shade-in 0.2s ease-out;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes shade-in {
+  from {
+    opacity: 0;
+  }
+}
